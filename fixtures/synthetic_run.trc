@@ -1,0 +1,10 @@
+2026-01-01 09:00:00 SYSTEM : Method start - synthetic demonstration
+2026-01-01 09:00:01 USER : Trace Synthetic fixture; no production data
+2026-01-01 09:00:02 Tip Pick Up - complete; 8 Channel
+2026-01-01 09:00:03 Aspirate - complete; channel 1: SourcePlate, A1, 25 uL; channel 2: SourcePlate, B1, 25 uL
+2026-01-01 09:00:04 Dispense - complete; channel 1: DestinationPlate, A1, 25 uL; channel 2: DestinationPlate, B1, 25 uL
+2026-01-01 09:00:05 CO-RE Grip : Get Plate; Barcode: SYNTHETIC-PLATE-001 - complete;
+2026-01-01 09:00:06 HSLHamHeaterShakerLib StartShaker; USB node (1)
+2026-01-01 09:00:07 WARNING Synthetic recoverable warning
+2026-01-01 09:00:08 USER : Trace Synthetic recovery accepted
+2026-01-01 09:00:09 SYSTEM : Method end - synthetic demonstration

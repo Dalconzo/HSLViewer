@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hslviewer"
+version = "0.1.0"
+description = "Local desktop explorer for Hamilton trace logs"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "David Dalconzo" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+hslviewer = "hslviewer.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["hslviewer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

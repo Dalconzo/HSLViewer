@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative HSLViewer interface</title>
+  <desc id="desc">A synthetic dark desktop interface with event categories, trace lines, timing, and pipetting details.</desc>
+  <rect width="1280" height="720" rx="24" fill="#0d1117"/>
+  <rect x="1" y="1" width="1278" height="718" rx="23" fill="none" stroke="#30363d" stroke-width="2"/>
+  <rect x="0" y="0" width="1280" height="58" rx="24" fill="#161b22"/>
+  <rect x="0" y="35" width="1280" height="23" fill="#161b22"/>
+  <circle cx="30" cy="29" r="8" fill="#ff7b72"/>
+  <circle cx="58" cy="29" r="8" fill="#d29922"/>
+  <circle cx="86" cy="29" r="8" fill="#3fb950"/>
+  <text x="640" y="36" text-anchor="middle" fill="#c9d1d9" font-family="ui-sans-serif, system-ui" font-size="18" font-weight="600">HSLViewer - synthetic_run.trc</text>
+
+  <rect x="18" y="76" width="1244" height="50" rx="10" fill="#161b22" stroke="#30363d"/>
+  <g font-family="ui-sans-serif, system-ui" font-size="15" font-weight="600">
+    <rect x="34" y="88" width="72" height="26" rx="6" fill="#21262d"/><text x="70" y="106" text-anchor="middle" fill="#c9d1d9">Open</text>
+    <rect x="116" y="88" width="78" height="26" rx="6" fill="#21262d"/><text x="155" y="106" text-anchor="middle" fill="#c9d1d9">Reload</text>
+    <rect x="204" y="88" width="66" height="26" rx="6" fill="#21262d"/><text x="237" y="106" text-anchor="middle" fill="#c9d1d9">Find</text>
+    <rect x="280" y="88" width="78" height="26" rx="6" fill="#21262d"/><text x="319" y="106" text-anchor="middle" fill="#c9d1d9">Go To</text>
+    <rect x="368" y="88" width="70" height="26" rx="6" fill="#21262d"/><text x="403" y="106" text-anchor="middle" fill="#c9d1d9">Jump</text>
+  </g>
+
+  <rect x="18" y="142" width="230" height="500" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="38" y="176" fill="#8b949e" font-family="ui-sans-serif, system-ui" font-size="14" font-weight="700">EVENT CATEGORIES</text>
+  <g font-family="ui-sans-serif, system-ui" font-size="16">
+    <circle cx="42" cy="214" r="6" fill="#ff6b6b"/><text x="60" y="220" fill="#c9d1d9">Critical</text><text x="218" y="220" text-anchor="end" fill="#8b949e">1</text>
+    <circle cx="42" cy="254" r="6" fill="#7ee787"/><text x="60" y="260" fill="#c9d1d9">USER Trace</text><text x="218" y="260" text-anchor="end" fill="#8b949e">2</text>
+    <circle cx="42" cy="294" r="6" fill="#58a6ff"/><text x="60" y="300" fill="#c9d1d9">Pipetting</text><text x="218" y="300" text-anchor="end" fill="#8b949e">3</text>
+    <circle cx="42" cy="334" r="6" fill="#ffb86c"/><text x="60" y="340" fill="#c9d1d9">CO-RE Gripper</text><text x="218" y="340" text-anchor="end" fill="#8b949e">1</text>
+    <circle cx="42" cy="374" r="6" fill="#c678dd"/><text x="60" y="380" fill="#c9d1d9">Heater/Shaker</text><text x="218" y="380" text-anchor="end" fill="#8b949e">1</text>
+    <circle cx="42" cy="414" r="6" fill="#8b949e"/><text x="60" y="420" fill="#c9d1d9">System/Other</text><text x="218" y="420" text-anchor="end" fill="#8b949e">2</text>
+  </g>
+  <rect x="34" y="466" width="198" height="128" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="50" y="494" fill="#8b949e" font-family="ui-sans-serif, system-ui" font-size="13" font-weight="700">SELECTION</text>
+  <text x="50" y="524" fill="#c9d1d9" font-family="ui-monospace, monospace" font-size="14">00:00:03 - 00:00:05</text>
+  <text x="50" y="550" fill="#79c0ff" font-family="ui-sans-serif, system-ui" font-size="14">SourcePlate -> DestinationPlate</text>
+  <text x="50" y="576" fill="#7ee787" font-family="ui-sans-serif, system-ui" font-size="14">channels 1-2 · 25 uL</text>
+
+  <rect x="266" y="142" width="996" height="500" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">
+    <text x="286" y="180" fill="#484f58">1</text><text x="326" y="180" fill="#8b949e">09:00:00 SYSTEM : Method start - synthetic demonstration</text>
+    <text x="286" y="218" fill="#484f58">2</text><text x="326" y="218" fill="#7ee787">09:00:01 USER : Trace Synthetic fixture; no production data</text>
+    <rect x="310" y="238" width="930" height="80" rx="8" fill="#0d1b2a"/>
+    <text x="286" y="266" fill="#484f58">3</text><text x="326" y="266" fill="#58a6ff">09:00:03 Aspirate - complete; SourcePlate A1/B1 · 25 uL</text>
+    <text x="286" y="300" fill="#484f58">4</text><text x="326" y="300" fill="#58a6ff">09:00:04 Dispense - complete; DestinationPlate A1/B1 · 25 uL</text>
+    <text x="286" y="354" fill="#484f58">5</text><text x="326" y="354" fill="#ffb86c">09:00:05 CO-RE Grip : Get Plate; Barcode: SYNTHETIC-PLATE-001</text>
+    <text x="286" y="402" fill="#484f58">6</text><text x="326" y="402" fill="#c678dd">09:00:06 Heater/Shaker StartShaker; synthetic node</text>
+    <rect x="310" y="424" width="930" height="46" rx="8" fill="#2a1518"/>
+    <text x="286" y="454" fill="#484f58">7</text><text x="326" y="454" fill="#ff7b72" font-weight="700">09:00:07 WARNING Synthetic recoverable warning</text>
+    <text x="286" y="506" fill="#484f58">8</text><text x="326" y="506" fill="#7ee787">09:00:08 USER : Trace Synthetic recovery accepted</text>
+    <text x="286" y="554" fill="#484f58">9</text><text x="326" y="554" fill="#8b949e">09:00:09 SYSTEM : Method end - synthetic demonstration</text>
+  </g>
+  <line x1="18" y1="662" x2="1262" y2="662" stroke="#30363d"/>
+  <text x="34" y="692" fill="#8b949e" font-family="ui-sans-serif, system-ui" font-size="15">10 synthetic lines · 6 categories · local-only processing</text>
+  <text x="1244" y="692" text-anchor="end" fill="#c9d1d9" font-family="ui-sans-serif, system-ui" font-size="15">Total 00:00:09 · without critical 00:00:08</text>
+</svg>
