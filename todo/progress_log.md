@@ -12,6 +12,9 @@
   - Preserved the existing source-only `v0.1.0` prerelease as historical and
     advanced current package metadata to `0.2.0-dev.0` rather than moving a
     published tag.
+  - Resolved GitHub's moderate setuptools alert by updating the pinned build
+    backend to 83.0.0, then fixed POSIX hygiene-step escaping and upgraded the
+    Node 24-based checkout/setup actions; all eight CI matrix jobs passed.
 
 - 2026-08-23 — MIT license and responsive loading slice.
   - Recorded David's ownership confirmation and MIT selection; added the full
