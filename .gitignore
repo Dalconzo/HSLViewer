@@ -1,0 +1,12 @@
+.venv/
+build/
+dist/
+*.egg-info/
+
+__pycache__/
+*.py[cod]
+
+*.state.json
+hamilton_log_highlighter.error.log
+
+temp_*.txt

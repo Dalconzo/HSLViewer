@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "implementation": "CPython",
+    "logical_cpu_count": 6,
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python": "3.13.14"
+  },
+  "results": [
+    {
+      "block_count": 1563,
+      "categories": {
+        "CO-RE Gripper": 16640,
+        "Critical": 16640,
+        "Heater/Shaker (HSL)": 16640,
+        "Pipetting": 16672,
+        "System/Other": 16704,
+        "USER Trace": 16704
+      },
+      "generation_seconds": 0.15005,
+      "line_count": 100000,
+      "parse_lines_per_second": 65857.8,
+      "parse_seconds_median": 1.518423,
+      "parse_seconds_trials": [
+        1.518423
+      ],
+      "utf8_bytes": 8116064
+    },
+    {
+      "block_count": 15625,
+      "categories": {
+        "CO-RE Gripper": 166656,
+        "Critical": 166656,
+        "Heater/Shaker (HSL)": 166656,
+        "Pipetting": 166656,
+        "System/Other": 166720,
+        "USER Trace": 166656
+      },
+      "generation_seconds": 1.482081,
+      "line_count": 1000000,
+      "parse_lines_per_second": 55402.1,
+      "parse_seconds_median": 18.049846,
+      "parse_seconds_trials": [
+        18.049846
+      ],
+      "utf8_bytes": 81165888
+    }
+  ],
+  "scope": "pure parser only; Tk render and first paint are not measured"
+}

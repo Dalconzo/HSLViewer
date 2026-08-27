@@ -1,0 +1,165 @@
+name: Build release candidate artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version in pyproject.toml (for example, 0.1.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  wheel:
+    name: Build and verify wheel
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+      RELEASE_VERSION: ${{ inputs.version }}
+
+    steps:
+      - name: Check out selected ref
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Validate requested version
+        shell: bash
+        run: |
+          PACKAGE_VERSION="$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")"
+          if [[ "$RELEASE_VERSION" != "$PACKAGE_VERSION" ]]; then
+            echo "Requested version $RELEASE_VERSION does not match package version $PACKAGE_VERSION" >&2
+            exit 1
+          fi
+
+      - name: Build wheel
+        run: python -m pip wheel . --no-deps --wheel-dir dist
+
+      - name: Install wheel into a clean environment
+        shell: bash
+        run: |
+          python -m venv artifact-venv
+          artifact-venv/bin/python -m pip install --no-deps dist/*.whl
+          (cd artifact-venv && bin/python -m hslviewer --help)
+
+      - name: Generate checksums
+        shell: bash
+        working-directory: dist
+        run: sha256sum *.whl > SHA256SUMS
+
+      - name: Verify checksums
+        shell: bash
+        working-directory: dist
+        run: sha256sum --check SHA256SUMS
+
+      - name: Upload candidate artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hslviewer-${{ inputs.version }}-wheel
+          path: |
+            dist/*.whl
+            dist/SHA256SUMS
+          if-no-files-found: error
+
+      - name: Publication reminder
+        run: echo "Candidate built only; tagging and GitHub Release publication require owner approval."
+
+  windows-desktop:
+    name: Build and verify Windows desktop artifacts
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+      RELEASE_VERSION: ${{ inputs.version }}
+
+    steps:
+      - name: Check out selected ref
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          architecture: x64
+
+      - name: Validate requested version
+        shell: pwsh
+        run: |
+          $packageVersion = python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+          if ($env:RELEASE_VERSION -ne $packageVersion) {
+            throw "Requested version $env:RELEASE_VERSION does not match package version $packageVersion"
+          }
+
+      - name: Install pinned Python build tools
+        run: python -m pip install --disable-pip-version-check -e ".[build]"
+
+      - name: Install verified Inno Setup compiler
+        shell: pwsh
+        run: |
+          $uri = "https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe"
+          $installer = Join-Path $env:RUNNER_TEMP "innosetup-6.7.3.exe"
+          Invoke-WebRequest -Uri $uri -OutFile $installer
+          $signature = Get-AuthenticodeSignature -LiteralPath $installer
+          if ($signature.Status -ne "Valid" -or $signature.SignerCertificate.Subject -notmatch "CN=Pyrsys B\.V\.") {
+            throw "Inno Setup Authenticode verification failed: $($signature.Status) / $($signature.SignerCertificate.Subject)"
+          }
+          $process = Start-Process -FilePath $installer -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER" -Wait -PassThru
+          if ($process.ExitCode -ne 0) {
+            throw "Inno Setup installation failed with exit code $($process.ExitCode)"
+          }
+
+      - name: Build setup and portable artifacts
+        shell: pwsh
+        run: >-
+          .\scripts\build_windows_release.ps1
+          -Python python
+          -SkipDependencyInstall
+          -IsccPath "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+
+      - name: Smoke-test install, association command, and uninstall
+        shell: pwsh
+        run: |
+          $setup = Get-Item "dist\windows\HSLViewer-$env:RELEASE_VERSION-windows-x64-setup.exe"
+          $installDir = Join-Path $env:RUNNER_TEMP "HSLViewer-installed"
+          $install = Start-Process -FilePath $setup.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/TASKS=", "/DIR=$installDir" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Setup failed with exit code $($install.ExitCode)" }
+
+          $registered = Get-ItemPropertyValue -LiteralPath "HKCU:\Software\RegisteredApplications" -Name "HSLViewer"
+          if ($registered -ne "Software\HSLViewer\Capabilities") { throw "Default Apps registration is missing" }
+          $openWithKey = Get-Item -LiteralPath "HKCU:\Software\Classes\.trc\OpenWithProgids"
+          if ($openWithKey.GetValueNames() -notcontains "HSLViewer.Trace.1") { throw "Open With registration is missing" }
+          $openKey = Get-Item -LiteralPath "HKCU:\Software\Classes\HSLViewer.Trace.1\shell\open\command"
+          $expectedCommand = ('"{0}" "%1"' -f (Join-Path $installDir "HSLViewer.exe"))
+          if ($openKey.GetValue("") -ne $expectedCommand) { throw "Trace open command is incorrect: $($openKey.GetValue(''))" }
+
+          $launch = Start-Process -FilePath (Join-Path $installDir "HSLViewer.exe") -ArgumentList "--help" -Wait -PassThru
+          if ($launch.ExitCode -ne 0) { throw "Installed executable smoke test failed with exit code $($launch.ExitCode)" }
+
+          $uninstaller = Get-ChildItem -LiteralPath $installDir -Filter "unins*.exe" | Select-Object -First 1
+          $uninstall = Start-Process -FilePath $uninstaller.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0) { throw "Uninstall failed with exit code $($uninstall.ExitCode)" }
+          if (Test-Path -LiteralPath "HKCU:\Software\Classes\HSLViewer.Trace.1") { throw "HSLViewer ProgID remained after uninstall" }
+          if (Test-Path -LiteralPath "HKCU:\Software\Classes\Applications\HSLViewer.exe") { throw "HSLViewer application handler remained after uninstall" }
+          $openWithKey = Get-Item -LiteralPath "HKCU:\Software\Classes\.trc\OpenWithProgids" -ErrorAction SilentlyContinue
+          if ($openWithKey -and $openWithKey.GetValueNames() -contains "HSLViewer.Trace.1") { throw "HSLViewer Open With value remained after uninstall" }
+
+      - name: Upload Windows candidate artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hslviewer-${{ inputs.version }}-windows-x64
+          path: |
+            dist/windows/HSLViewer-*-windows-x64-setup.exe
+            dist/windows/HSLViewer-*-windows-x64-portable.zip
+            dist/windows/SHA256SUMS.windows.txt
+          if-no-files-found: error
+
+      - name: Publication reminder
+        run: echo "Candidate built only; the setup is unsigned and publishing requires owner approval."

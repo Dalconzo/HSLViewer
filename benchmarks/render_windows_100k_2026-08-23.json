@@ -1,0 +1,42 @@
+{
+  "scope": "Tk insertion, deterministic parsing, tagging, and enrichment",
+  "methodology": "one process, one trial; heartbeat scheduled every 5 ms",
+  "window_visible": true,
+  "environment": {
+    "python": "3.13.5",
+    "tk": "8.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "logical_cpu_count": 6
+  },
+  "input": {
+    "path": "generated synthetic trace (temporary)",
+    "size_bytes": 8216064,
+    "generated_line_count": 100000
+  },
+  "load": {
+    "path": "generated synthetic trace (temporary)",
+    "outcome": "success",
+    "byte_size": 8216064,
+    "line_count": 100000,
+    "read_ms": 42.515,
+    "parse_ms": 1599.461,
+    "first_paint_ms": 58.507,
+    "total_ms": 2653.015,
+    "chunk_count": 255,
+    "max_chunk_ms": 10.673
+  },
+  "responsiveness": {
+    "heartbeat_count": 255,
+    "max_heartbeat_gap_ms": 53.882,
+    "max_heartbeat_gap_by_phase_ms": {
+      "blocks": 11.856,
+      "complete": 43.385,
+      "inserting": 53.882,
+      "parsing": 35.854,
+      "pipetting_highlights": 9.337,
+      "pipetting_lines": 9.042,
+      "pipetting_prepare": 14.736
+    }
+  }
+}

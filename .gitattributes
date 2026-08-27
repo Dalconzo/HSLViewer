@@ -1,0 +1,2 @@
+# Preserve the deliberately malformed byte fixture exactly on every platform.
+examples/synthetic_encoding_edge_cases.trc -text
