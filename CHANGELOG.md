@@ -67,6 +67,8 @@ development suffixes used between published releases.
 
 - Removed documentation that directed users to a production-looking sample;
   public examples must now be independently generated synthetic data.
+- Updated the pinned setuptools build backend to 83.0.0 for its Unicode
+  normalization exclusion fix (GHSA-h35f-9h28-mq5c).
 
 ## Release links
 
