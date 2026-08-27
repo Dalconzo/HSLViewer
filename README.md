@@ -10,8 +10,9 @@ trace logs. It uses deterministic rules to group and color events, collapse
 related lines, search text or regular expressions, navigate timestamps, and
 inspect pipetting activity. Log contents stay on the computer running the app.
 
-> Project status: pre-release. The source setup below works now, but no signed
-> GitHub Release has been published yet.
+> Project status: pre-release. A source-only `v0.1.0` prerelease is archived on
+> GitHub; current development targets `0.2.0`, and no signed Windows installer
+> has been published yet.
 
 ![Illustrative HSLViewer interface using synthetic data](docs/hslviewer-demo.svg)
 

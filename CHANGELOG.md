@@ -3,8 +3,8 @@
 All notable changes to HSLViewer will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-Version numbers will follow [Semantic Versioning](https://semver.org/) once the
-first public version is selected.
+Version numbers follow [Semantic Versioning](https://semver.org/) with PEP 440
+development suffixes used between published releases.
 
 ## [Unreleased]
 
@@ -70,5 +70,7 @@ first public version is selected.
 
 ## Release links
 
-No versioned release has been published. Add comparison links when the first
-version is tagged.
+Current development targets `0.2.0`. The source-only `v0.1.0` prerelease is
+retained as an immutable historical snapshot; it has no packaged artifacts.
+
+- [v0.1.0 prerelease](https://github.com/Dalconzo/HSLViewer/releases/tag/v0.1.0)

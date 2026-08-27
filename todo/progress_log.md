@@ -1,5 +1,18 @@
 ﻿# Progress Log
 
+- 2026-08-26 - Canonical public repository.
+  - Replaced the unrelated default-branch history with a clean root snapshot of
+    the verified application while preserving both prior histories as local-only
+    archive branches.
+  - Removed evaluator-oriented drafts and temporary branch instructions from the
+    public tree; retained tests, benchmarks, privacy policy, Beads planning,
+    security guidance, and a synthetic-data interface preview.
+  - Verified an anonymous clean clone of public `main`: normal package install,
+    launcher help, and all 92 tests passed before removing the staging branch.
+  - Preserved the existing source-only `v0.1.0` prerelease as historical and
+    advanced current package metadata to `0.2.0-dev.0` rather than moving a
+    published tag.
+
 - 2026-08-23 — MIT license and responsive loading slice.
   - Recorded David's ownership confirmation and MIT selection; added the full
     license plus package, README, changelog, and release-checklist metadata.

@@ -46,7 +46,7 @@ The portable archive intentionally does not modify file associations.
 Setup can install unattended for the current user:
 
 ```powershell
-.\HSLViewer-0.1.0-windows-x64-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+.\HSLViewer-0.2.0-dev.0-windows-x64-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
 Silent setup registers HSLViewer as an available `.trc` handler but does not

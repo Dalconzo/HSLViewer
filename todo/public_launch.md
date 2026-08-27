@@ -13,5 +13,5 @@ branch without exposing temporary evaluator-oriented working material.
 - [x] Product evidence remains available: tests, benchmarks, privacy policy,
   packaging documentation, security guidance, and an illustrative synthetic UI.
 - [x] Unapproved first-person narratives and evaluation templates are excluded.
-- [ ] The verified snapshot is published as `origin/main`.
-- [ ] The temporary remote staging branch is removed after publication checks.
+- [x] The verified snapshot is published as `origin/main`.
+- [x] The temporary remote staging branch is removed after publication checks.

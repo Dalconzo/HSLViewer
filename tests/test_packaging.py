@@ -24,8 +24,9 @@ WINDOWS_BUILD_SCRIPT = REPOSITORY_ROOT / "scripts" / "build_windows_release.ps1"
 
 class ExecutableBuildTests(unittest.TestCase):
     def test_project_version_is_available_to_artifact_builds(self) -> None:
-        self.assertEqual(read_project_version(), "0.1.0")
+        self.assertEqual(read_project_version(), "0.2.0-dev.0")
         self.assertEqual(numeric_version("0.1.0"), (0, 1, 0, 0))
+        self.assertEqual(numeric_version("0.2.0-dev.0"), (0, 2, 0, 0))
         self.assertEqual(numeric_version("2.4.1-rc1"), (2, 4, 1, 0))
 
     def test_invalid_windows_version_is_rejected(self) -> None:
@@ -61,8 +62,8 @@ class ExecutableBuildTests(unittest.TestCase):
         self.assertEqual(config.pyinstaller_args, ("--log-level", "INFO"))
 
     def test_version_resource_contains_product_identity(self) -> None:
-        rendered = render_windows_version_info("0.1.0", "HSLViewer")
-        self.assertIn("filevers=(0, 1, 0, 0)", rendered)
+        rendered = render_windows_version_info("0.2.0-dev.0", "HSLViewer")
+        self.assertIn("filevers=(0, 2, 0, 0)", rendered)
         self.assertIn("HSLViewer desktop log viewer", rendered)
         self.assertIn("HSLViewer.exe", rendered)
 
