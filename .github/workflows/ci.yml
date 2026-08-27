@@ -33,10 +33,10 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -44,9 +44,9 @@ jobs:
         run: >-
           python -c "import subprocess, sys;
           paths = subprocess.check_output(['git', 'ls-files'], text=True).splitlines();
-          generated = [path for path in paths if path.endswith(('.pyc', '.pyo')) or '__pycache__/' in path.replace('\\', '/')];
+          generated = [path for path in paths if path.endswith(('.pyc', '.pyo')) or '__pycache__/' in path];
           allowed_logs = {'examples/synthetic_demo.trc', 'examples/synthetic_encoding_edge_cases.trc'};
-          unexpected_logs = [path for path in paths if path.lower().endswith(('.trc', '.log')) and path.replace('\\', '/') not in allowed_logs];
+          unexpected_logs = [path for path in paths if path.lower().endswith(('.trc', '.log')) and path not in allowed_logs];
           problems = generated + unexpected_logs;
           print('Source hygiene passed.' if not problems else 'Unexpected tracked files:\n' + '\n'.join(problems));
           sys.exit(bool(problems))"

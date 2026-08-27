@@ -45,6 +45,8 @@ development suffixes used between published releases.
 
 ### Changed
 
+- Updated checkout and Python setup workflows to their Node 24 action majors,
+  and made the tracked-source hygiene check shell-neutral across CI platforms.
 - Unified the desktop window and dialog branding under the HSLViewer name.
 - Centralized appearance tokens and made open windows retheme without reparsing
   or rebuilding the active log.
